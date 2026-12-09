@@ -1,3 +1,7 @@
+-- NOTE: Run these queries on 'Marketing Cleaned Dataset.csv' (loaded into a table named Marketing).
+-- c_date in that file is text in dd-mm-yyyy format (for example 13-02-2021), so load c_date as VARCHAR.
+-- The monthly queries (23-26) convert it with STR_TO_DATE(c_date, '%d-%m-%Y').
+
 
 -- SECTION 1: OVERALL BUSINESS PERFORMANCE
 
@@ -178,34 +182,34 @@ FROM Marketing;
 
 -- 23. Calculate monthly revenue.
 SELECT
-    DATE_FORMAT(STR_TO_DATE(c_date, '%m/%d/%Y'), '%Y-%m') AS month,
+    DATE_FORMAT(STR_TO_DATE(c_date, '%d-%m-%Y'), '%Y-%m') AS month,
     SUM(revenue) AS total_revenue
 FROM Marketing
-GROUP BY DATE_FORMAT(STR_TO_DATE(c_date, '%m/%d/%Y'), '%Y-%m')
+GROUP BY DATE_FORMAT(STR_TO_DATE(c_date, '%d-%m-%Y'), '%Y-%m')
 ORDER BY month;
 
 -- 24. Calculate monthly marketing spend.
 SELECT
-    DATE_FORMAT(STR_TO_DATE(c_date, '%m/%d/%Y'), '%Y-%m') AS month,
+    DATE_FORMAT(STR_TO_DATE(c_date, '%d-%m-%Y'), '%Y-%m') AS month,
     SUM(mark_spent) AS total_spend
 FROM Marketing
-GROUP BY DATE_FORMAT(STR_TO_DATE(c_date, '%m/%d/%Y'), '%Y-%m')
+GROUP BY DATE_FORMAT(STR_TO_DATE(c_date, '%d-%m-%Y'), '%Y-%m')
 ORDER BY month;
 
 -- 25. Calculate monthly orders.
 SELECT
-    DATE_FORMAT(STR_TO_DATE(c_date, '%m/%d/%Y'), '%Y-%m') AS month,
+    DATE_FORMAT(STR_TO_DATE(c_date, '%d-%m-%Y'), '%Y-%m') AS month,
     SUM(orders) AS total_orders
 FROM Marketing
-GROUP BY DATE_FORMAT(STR_TO_DATE(c_date, '%m/%d/%Y'), '%Y-%m')
+GROUP BY DATE_FORMAT(STR_TO_DATE(c_date, '%d-%m-%Y'), '%Y-%m')
 ORDER BY month;
 
 -- 26. Calculate monthly ROAS.
 SELECT
-    DATE_FORMAT(STR_TO_DATE(c_date, '%m/%d/%Y'), '%Y-%m') AS month,
+    DATE_FORMAT(STR_TO_DATE(c_date, '%d-%m-%Y'), '%Y-%m') AS month,
     SUM(revenue) / NULLIF(SUM(mark_spent), 0) AS ROAS
 FROM Marketing
-GROUP BY DATE_FORMAT(STR_TO_DATE(c_date, '%m/%d/%Y'), '%Y-%m')
+GROUP BY DATE_FORMAT(STR_TO_DATE(c_date, '%d-%m-%Y'), '%Y-%m')
 ORDER BY month;
 
 
